@@ -2,8 +2,7 @@
 
 > **输入**：`docs/research/` 八份研究稿的 §4 「UI/交互」与 §5 清单里的 UI 条目（deepseek-harness / opencode /
 > claude-code / codex / t3code / oh-my-pi / misaka-agent / cindy）；`docs/prd-workbench-v3.md:302-355`（现状结论、
-> 重心规则 R1–R5、六态、关键界面、键盘最小集）；`workbench/prototype/design-demos/direction-approved.md:5-7`
-> （定稿 = dir-5 骨架 × dir-6 语言）；2026-11-04 两张真机截图（1426×863，三栏 256 / 790 / 380）。
+> 重心规则 R1–R5、六态、关键界面、键盘最小集）；`direction-approved.md:5-7`（原型稿 2026-11-07 整删，原始结论：定稿 = dir-5 骨架 × dir-6 语言）；2026-11-04 两张真机截图（1426×863，三栏 256 / 790 / 380）。
 >
 > **产出**：对 `docs/workbench-ui.md` 的修订 P1–P20（§4）、线框级文字描述（§5）、可逐条核对的验收清单 U01–U28（§6）。
 >
@@ -554,7 +553,7 @@ blue 给操作、三档圆角 8/12/14、三档动效 60/120/200ms）。
 
 - `docs/prd-workbench-v3.md:302-355`（§5 UI：三栏职责 / R1–R5 / 六态 / 关键界面 / 键盘）、`:231-240`（反模式 A-1…A-6）、
   `:109-129`（M1–M15）、`:250`（G-6 UI 门）。
-- `workbench/prototype/design-demos/direction-approved.md:5-7`（dir-5 定稿、dir-6 深化方向、用户原话）。
+- `direction-approved.md:5-7`（dir-5 定稿、dir-6 深化方向、用户原话；原型目录 2026-11-07 整删）。
 - `workbench/public/v1/index.html`：`:19-20`（旧主张：右栏滑出）、`:24-45`（clay/serif/圆角/三档宽）、
   `:568-570`（右栏三页签）、`:596`（6 值状态词表）、`:614-651`（poll+SSE、通知基线）、`:714-751`（pill、run 列表）、
   `:452`（子代理页签：与中栏同一套 DAG 行，「返回行是唯一的扁平行」的样式注释）。

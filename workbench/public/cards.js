@@ -49,7 +49,7 @@ const TOOL_KIND = {
 const TOOL_MAP = {
   read: "file", write: "file", edit: "file", ls: "file", find: "file", glob: "file", grep: "file",
   bash: "bash", sh: "bash", powershell: "powershell", pwsh: "powershell", cmd: "powershell",
-  desktop: "desktop", agent_desktop: "desktop", browser: "browser", ego_browser: "browser",
+  desktop: "desktop", cua: "desktop", browser: "browser", ego_browser: "browser",
   webfetch: "browser", web_search: "browser",
   kn_recall: "kn", kn_save: "kn", kn_search: "kn",
   ar_read: "ar", ar_dispatch: "ar", ar_check: "ar", ar_reply: "ar", node_create: "ar",

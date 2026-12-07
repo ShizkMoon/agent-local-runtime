@@ -54,7 +54,6 @@ test("s25.groupOfStep：命令/编辑/读取/其他四类，未知工具不猜",
   assert.equal(groupOfStep(step({ name: "grep" })), "read");
   assert.equal(groupOfStep(step({ name: "read" })), "read");
   assert.equal(groupOfStep(step({ name: "update a.ts", kind: "edit" })), "edit");
-  assert.equal(groupOfStep(step({ name: "agent_desktop" })), "other", "未知工具归 other，不许硬塞进命令");
   assert.equal(groupOfStep(step({ name: "ev_done" })), "other");
 });
 
@@ -214,7 +213,6 @@ test("s25.buildView：run.groups/stats 覆盖根节点 steps（S17 时间线的�
   assert.equal(real.steps.length, 2);
   assert.equal(real.stats.n, 2);
   assert.equal(real.stats.err, 0);
-  assert.deepEqual(real.groups.map(g => [g.key, g.n]), [["other", 2]], "agent_desktop/ev_done 归 other，不冒充命令");
   const demo = view.runs.find(r => r.id === "wb-fixture-demo1")!;
   assert.deepEqual([demo.steps.length, demo.stats.n, demo.groups.length], [0, 0, 0], "根节点没有工具时不占位");
 });

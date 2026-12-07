@@ -25,8 +25,8 @@
 | 权限 | 只读/可编辑/全权限三档；审批决策闭集；deny/restricted/grant 分离；危险路径硬拒 |
 | 上下文 | AGENTS.md 注入、`@file` 引用、用量账本与压缩事件、`learned.md`、斜杠命令 |
 | 编辑 | `apply_patch` 多文件补丁（上下文不匹配整次失败；未读文件先拒） |
-| 扩展 | MCP（HTTP 与 stdio，白名单外不可调用）、子代理 spawn 与并发、5 个 skills、提案流水线 |
-| 测试 | `node --test workbench/test`：268 条，264 通过 / 4 跳过；含 e2e 夹具与故障注入 |
+| 扩展 | MCP（HTTP 与 stdio，白名单外不可调用）、子代理 spawn 与并发、提案流水线（skills 不在仓库里，统一挂 `~/.agents/skills`） |
+| 测试 | `node --test workbench/test`：267 条，263 通过 / 4 跳过；含 e2e 夹具与故障注入。perf 那条在整包并行时受 IO 竞争影响会误报，单跑 `node --test workbench/test/e2e/perf.test.ts` 才准 |
 
 ## 没做完的
 

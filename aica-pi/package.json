@@ -5,7 +5,6 @@
   "type": "module",
   "pi": {
     "extensions": ["extensions/events.ts", "extensions/tools.ts"],
-    "skills": ["skills/"],
     "prompts": ["prompts/"]
   },
   "peerDependencies": {

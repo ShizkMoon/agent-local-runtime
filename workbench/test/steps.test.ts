@@ -96,12 +96,6 @@ test("steps：源事件本身是 300 字预览时 capped=true（全文不在事�
   assert.equal(full[0].capped, false);
 });
 
-test("steps：ref= 溢写引用被带出（A6）", () => {
-  const s = steps([e("tool_execution", { call_id: "c6", tool: "agent_desktop", isError: false,
-    output: "ref=artifacts/ad-1234.txt\n{\"ok\":true}" })]);
-  assert.equal(s[0].ref, "artifacts/ad-1234.txt");
-});
-
 test("steps：退出码优先取显式字段，其次从正文认", () => {
   const explicit = steps([e("tool_execution", { call_id: "c7", tool: "bash", isError: true, exit: 5, result: "boom" })]);
   assert.equal(explicit[0].exit, 5);

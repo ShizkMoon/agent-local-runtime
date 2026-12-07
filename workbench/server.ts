@@ -518,7 +518,7 @@ function apiTask(req: any, res: any): void {
       "标准": undefined,                                                            // 走 daemon 默认执行面
       "受限": ["read", "ls", "find", "grep"],                                       // 只读
       "开放": ["read", "write", "edit", "bash", "powershell", "ls", "find", "grep",
-             "agent-desktop", "ego-browser", "kn_recall", "ar_read", "ar_dispatch"],
+             "cua", "ego_browser", "kn_recall", "ar_read", "ar_dispatch"],
     };
     const tools = Array.isArray(task.tools) ? task.tools.map(String) : TOOL_SETS[String(task.tools ?? "标准")];
     const payload = JSON.stringify({

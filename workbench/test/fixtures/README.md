@@ -7,7 +7,6 @@
 |---|---|---|
 | `ef2706d6-2a3c` | 0.2 KB | 退化态：只有 run.json，没有 nodes/ —— 空 run 不崩 |
 | `wb-fixture-demo1` | 6.9 KB | 4 个节点（root split + fetch done + summarize failed + review failed）、tool_call/tool_result 配对、artifacts、gate、reply.txt |
-| `372ce026-be1f` | 37.6 KB | 真实 worker 轨迹：agent_desktop 工具 + `ref=artifacts/...` 溢写引用 + ev_done 收口 |
 
 **只删了 `stdout.log`**（34 KB，视图投影不读它），其余文件逐字节保留。
 

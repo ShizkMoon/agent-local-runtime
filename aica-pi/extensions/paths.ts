@@ -9,14 +9,14 @@ const LOCALAPPDATA = process.env.LOCALAPPDATA ?? (USERPROFILE ? join(USERPROFILE
 
 // 每个外部工具的环境变量覆盖名（运维改路径不用改代码）
 const ENV_OVERRIDE: Record<string, string> = {
-  "agent-desktop": "AICA_AGENT_DESKTOP",
+  "cua-driver": "AICA_CUA_DRIVER",
   "ego-browser": "AICA_EGO_BROWSER",
   kn: "AICA_KN",
 };
 
-// 本机已知安装位（见 docs：agent-desktop 源码在 %USERPROFILE%\agent-src\tools\，ego 走版本目录）
+// 本机已知安装位（见 docs：cua-driver 由官方 install.ps1 装到 %LOCALAPPDATA%\Programs\Cua\，ego 走版本目录）
 const KNOWN: Record<string, string[]> = {
-  "agent-desktop": [join(USERPROFILE, "agent-src", "tools", "agent-desktop", "agent-desktop.exe")],
+  "cua-driver": [join(LOCALAPPDATA, "Programs", "Cua", "cua-driver", "bin", "cua-driver.exe")],
   "ego-browser": [join(LOCALAPPDATA, "share", "ego", "active_version_dir", "ego-browser.exe")],
   kn: [], // 知识库 CLI 仍在设计阶段，无已知安装位（占位：实现后补路径）
 };

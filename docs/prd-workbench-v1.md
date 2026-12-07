@@ -130,7 +130,6 @@ DeepSeek 官方 harness，"Everything is a Plugin"（Cordis 组合树）。`enve
 | 状态层 | `src/runs.ts` | runs/<root>/{run.json,plan.v1.json,nodes/<p>/{spec,result,gate,events,artifacts}}；pendingNodes 递归收集+waiting 复活判定+depends 闸门；**checkRun 只扫一层**(:153) |
 | 宿主 | `src/daemon.ts` | 2s 轮询 pendingNodes → MAX_WORKERS=2 → spawn `pi -p --mode json --no-session --no-extensions --no-context-files --no-skills --no-prompt-templates --no-mcp` + `--append-system-prompt worker.md` + `--tools` + `-e events.ts -e tools.ts`；stdout→stdout.log；退出码兜底 result；pidfile 心跳 |
 | 信封 | `src/envelope.ts` | SpecEnvelope/ResultEnvelope/EventRecord 手写类型；`spent`/`budget.minutes`/`mode`/`art://` ref 声明未使用 |
-| Worker 工具 | `aica-pi/extensions/tools.ts` | ev_done/ev_fail/ev_gate(恒授)/kn_recall(stub)/ar_read/ar_dispatch(白名单才给)/agent_desktop/ego_browser；大输出落盘 artifacts+ref |
 | Worker 事件 | `aica-pi/extensions/events.ts` | pi `tool_execution_start/end`→events.jsonl（300 字符 preview）；`message_end`→agent_message（带 usage.totalTokens）；**无 delta/无 file_edit/无 retry/compaction 事件** |
 | Worker 提示 | `aica-pi/prompts/{worker,orchestrator}.md` | worker：信封真相/上下文纪律/验收自证/ev_done 收口/越权边界；orchestrator：只写 spec 不执行 |
 | 桥 | `workbench/server.ts` | node:http 零依赖；`/api/v1/view`（run 卡+chips+tree+inbox+settled）+ events/tree/node/artifact GET + tasks/reply POST + DELETE run + SSE watch + ensureDaemon |
@@ -244,7 +243,6 @@ DeepSeek 官方 harness，"Everything is a Plugin"（Cordis 组合树）。`enve
 **R2.3 file_edit + diff —— 补 G13**：events.ts 对 `edit`/`write` 的 tool_execution_start 读 args（path/old_string/new_string/content）emit `file_edit{path,preview}`；前端 sheet/steps 里渲染 unified diff（前端自算 LCS 或小 difflib，零依赖原则下自己写 ~80 行）。
 
 **R2.4 skills/hooks/MCP —— 补 G14/G15**：
-- `aica-pi/skills/` 填首批（desktop 使用说明已在 agent_desktop 描述里被引用：`skills get desktop`——把它落成真 SKILL.md）；daemon 去掉 `--no-skills`，加 `spec.skills?: string[]` 白名单→`--tools`/`--skills` 或 skills-dir 隔离。
 - "aica hook" = 新扩展文件按 `pi.on` 订阅（参照 examples/extensions/file-trigger.ts/git-checkpoint.ts/confirm-destructive.ts 的姿势）：`turn_end` 追加 checkpoint、`tool_call` 守门（G3 的闸门本体）、`session_start` 注入 already_known。
 - MCP：`spec.mcp?: string[]` → daemon 在节点目录生成 `.pi/mcp.json`（只含白名单 server+exposure:"deferred"）→ 去掉 `--no-mcp`。
 

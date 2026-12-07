@@ -1,8 +1,9 @@
 // ar daemon：用户会话常驻宿主，消费派发意图、拉起与回收 Worker 进程
-// 会话边界原因：Session 0 服务碰不到桌面，agent-desktop/ego 只能在交互会话工作
+// 会话边界原因：Session 0 服务碰不到桌面，cua-driver/ego 只能在交互会话工作
 import { spawn, execFileSync } from "node:child_process";
 import { appendFileSync, existsSync, readFileSync, mkdirSync, copyFileSync, writeFileSync, unlinkSync, statSync } from "node:fs";
 import { join, dirname, isAbsolute, resolve, relative } from "node:path";
+import { homedir } from "node:os";
 import { fileURLToPath } from "node:url";
 import { pendingNodes, appendEvent, readResult, writeResult, patchResult, writeSpec, writeWorker, clearWorker, abortWorker, nodeDir, RUNS_DIR, STATE, DEFAULT_PARALLEL, writeCheckpoint, readCheckpoint, lastSeq, closeDanglingTools, learnedPath, readEvents } from "./runs.ts";
 import { tapStdout, readUsage, usageTokens, type UsageLedger, type UsageTurn } from "./transcribe.ts";
@@ -15,6 +16,8 @@ const POLL_MS = Number(process.env.AR_POLL_MS ?? 2000);
 // 这里只保留全局安全阀（跨 run 的进程总数），防止多个 run 同时放行把机器打满。
 const GLOBAL_MAX_WORKERS = Number(process.env.AR_MAX_WORKERS ?? Math.max(DEFAULT_PARALLEL * 4, 8));
 const AICA_PI = process.env.AICA_PI_PKG ?? fileURLToPath(new URL("../aica-pi", import.meta.url));
+// 技能统一来源：~/.agents/skills（junction 到 agent-src/skills-src）。仓库里不再自带 skill 副本。
+const SKILLS_DIR = process.env.AICA_SKILLS_DIR ?? join(homedir(), ".agents", "skills");
 const AR_CLI = fileURLToPath(new URL("./cli.ts", import.meta.url));
 const DEFAULT_PI_MODEL = "opencode-pool/deepseek-v4.1-flash";
 const INDEX = join(RUNS_DIR, "index.jsonl");
@@ -508,7 +511,7 @@ export function launcher(
         "-e", join(AICA_PI, "extensions", "tools.ts"),
         "-e", join(AICA_PI, "extensions", "gate.ts"),
         // S14 skills 显式挂载：--no-skills 下 --skill <path> 仍会加载（pi cli.md:202）
-        ...(spec.skills ?? []).flatMap((s) => ["--skill", join(AICA_PI, "skills", String(s))]),
+        ...(spec.skills ?? []).flatMap((s) => ["--skill", join(SKILLS_DIR, String(s))]),
         "--", userMessage(spec, resumed, dir ?? process.cwd(), onAtRef, onAgentsMd),
       ];
       return { file: process.execPath, args, desc: `node ${cli} -p ... [${agent}/${profile} ${model}]` };
@@ -529,7 +532,7 @@ function workerEnv(rootId: string, path: string): NodeJS.ProcessEnv {
   const prepend = [
     join(process.env.ProgramFiles ?? "C:\\Program Files", "nodejs"),
     process.env.APPDATA ? join(process.env.APPDATA, "npm") : undefined,
-    // .local/bin 放用户级 .cmd 包装（agent-desktop.cmd/ar.cmd）：孙进程经 shell 调用时可达
+    // .local/bin 放用户级 .cmd 包装（ar.cmd 等）：孙进程经 shell 调用时可达
     process.env.USERPROFILE ? join(process.env.USERPROFILE, ".local", "bin") : undefined,
   ].filter((p): p is string => !!p && existsSync(p));
   const key = Object.keys(env).find((k) => k.toLowerCase() === "path") ?? "PATH";

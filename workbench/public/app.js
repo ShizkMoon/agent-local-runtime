@@ -380,7 +380,7 @@ document.addEventListener("keydown", (e) => { if (e.key === "Escape") closeSheet
 $("#modes").querySelectorAll(".seg").forEach(b => b.onclick = () => {
   S.mode = b.dataset.mode;
   $("#modes").querySelectorAll(".seg").forEach(x => x.classList.toggle("on", x === b));
-  $("#composer-hint").textContent = S.mode === "tools" ? "授权 agent_desktop / ego_browser / ar_dispatch"
+  $("#composer-hint").textContent = S.mode === "tools" ? "授权 cua / ego_browser / ar_dispatch"
     : S.mode === "orch" ? "profile=orchestrator · 可拆子节点"
     : "Enter 发送 · Shift+Enter 换行 · / 聚焦";
 });
@@ -394,7 +394,7 @@ async function sendTask() {
   $("#composer-hint").textContent = "dispatch 中…";
   try {
     const task = { goal };
-    if (S.mode === "tools") task.tools = ["agent_desktop", "ego_browser", "ar_dispatch"];
+    if (S.mode === "tools") task.tools = ["cua", "ego_browser", "ar_dispatch"];
     if (S.mode === "orch") task.profile = "orchestrator";
     const { root_id } = await api("/api/tasks", { method: "POST", body: JSON.stringify(task) });
     $("#composer-text").value = ""; $("#composer-text").style.height = "auto";

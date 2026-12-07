@@ -361,14 +361,26 @@ export default function (pi: any) {
   });
 
   pi.registerTool({
-    name: "agent_desktop",
-    label: "Agent Desktop",
-    description: "Windows 桌面 GUI 自动化（UIA）：snapshot 读无障碍树，ref 语义动作。大快照自动落盘回 ref。用法文档：先跑 ['skills','get','desktop']。",
-    parameters: Type.Object({ argv: Type.Array(Type.String(), { description: "agent-desktop 参数，如 ['snapshot','--app','X','-i']" }) }),
-    async execute(_id: string, args: any) {
-      const bin = resolveBin("agent-desktop");
-      if (!bin) return err("agent-desktop 未找到（PATH 与已知安装位均无）。可设 AICA_AGENT_DESKTOP 指向 agent-desktop.exe。");
-      return ok(spill(sh(bin, args.argv), "ad"));
+    name: "cua",
+    label: "Cua Driver",
+    description: "Windows 桌面 GUI 自动化（cua-driver）：调驱动上的 MCP 工具。先 list_windows 取 pid/window_id，再 get_window_state 读 UIA 元素树与 element_token（形如 s00000002:1），动作用 run_steps 批量投递并同调用 observe 增量。截图写 artifacts/ 回路径。用法文档：先跑 ['skills','get','desktop']。",
+    parameters: Type.Object({
+      tool: Type.String({ description: "cua-driver 工具名：list_windows / get_window_state / run_steps / launch_app / set_value …" }),
+      args: Type.Optional(Type.Record(Type.String(), Type.Any(), { description: "该工具的 JSON 参数；无参数省略" })),
+    }),
+    async execute(_id: string, a: { tool: string; args?: Record<string, unknown> }) {
+      const bin = resolveBin("cua-driver");
+      if (!bin) return err("cua-driver 未找到（PATH 与已知安装位均无）。可设 AICA_CUA_DRIVER 指向 cua-driver.exe。");
+      const argv = ["call", a.tool];
+      const input: Record<string, unknown> = { ...(a.args ?? {}) };
+      // 截图默认落盘：base64 进上下文等于把一屏像素换成几万 token
+      const shot = a.tool === "get_window_state" || a.tool === "get_desktop_state";
+      if (shot && !input.screenshot_out_file && input.include_screenshot !== false) {
+        mkdirSync(ART, { recursive: true });
+        input.screenshot_out_file = join(ART, `cua-${Date.now()}.png`);
+      }
+      if (Object.keys(input).length) argv.push(JSON.stringify(input));
+      return ok(spill(sh(bin, argv), "cua"));
     },
   });
 

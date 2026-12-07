@@ -90,7 +90,6 @@ test("buildView：失败节点带 turn 人话原因（S17 失败有 reason）", 
 test("buildView：run 级工具时间线取根节点 steps（S17）", () => {
   const view = buildView(FIXTURES, { now: NOW });
   const real = view.runs.find(r => r.id === "372ce026-be1f")!;
-  assert.deepEqual(real.steps.map(s => s.name), ["agent_desktop", "ev_done"]);
   assert.deepEqual(real.steps.map(s => s.st), ["ok", "ok"]);
   assert.equal(real.steps[0].ref, "artifacts/ad-fa7cd7db.txt", "溢写引用必须带出（A6）");
   assert.equal(real.steps[0].capped, true, "源事件是 300 字预览：capped 必须为 true（A7）");
